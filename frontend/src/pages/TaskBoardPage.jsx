@@ -1,5 +1,10 @@
-import TaskBoard from "../components/TaskBoard";
+import TaskBoard from "./TaskBoard";
 
 export default function TaskBoardPage() {
-  return <TaskBoard />;
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>Task Board</h1>
+      <TaskBoard />
+    </div>
+  );
 }
