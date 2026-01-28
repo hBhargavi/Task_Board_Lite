@@ -1,0 +1,278 @@
+/* ================= GLOBAL ================= */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --radius: 14px;
+  --shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ================= BUTTONS ================= */
+button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  background: var(--primary);
+  color: white;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: #e5e7eb;
+  color: #111;
+}
+
+button.danger {
+  background: var(--danger);
+}
+
+/* ================= APP LAYOUT ================= */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ================= LOGIN ================= */
+.login-container {
+  max-width: 360px;
+  margin: 120px auto;
+  background: white;
+  padding: 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.login-container h2 {
+  margin-bottom: 18px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+/* ================= SIDEBAR DASHBOARD ================= */
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #111827, #1f2937);
+  color: white;
+  padding: 24px;
+}
+
+.sidebar h2 {
+  margin-bottom: 24px;
+}
+
+.stats p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.logout-btn {
+  margin-top: 30px;
+  width: 100%;
+  background: var(--danger);
+  padding: 12px;
+}
+
+/* ================= TASK BOARD ================= */
+.task-board {
+  flex: 1;
+  padding: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.task-board h2 {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+/* ================= FILTER BAR ================= */
+.filters {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.filters input,
+.filters select {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  min-width: 200px;
+}
+
+/* ================= COLUMNS ================= */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+/* ================= COLUMN ================= */
+.column {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 520px;
+  box-shadow: var(--shadow);
+}
+
+.column h3 {
+  text-align: center;
+  padding: 12px;
+  border-radius: 12px;
+  color: white;
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+
+.column:nth-child(1) h3 {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+}
+
+.column:nth-child(2) h3 {
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+}
+
+.column:nth-child(3) h3 {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+}
+
+/* ================= TASK CARD ================= */
+.task-card {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-left: 6px solid var(--primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.task-card strong {
+  font-size: 15px;
+}
+
+.task-card p {
+  margin: 6px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.task-card small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ================= DUE DATE STATES ================= */
+.task-card.overdue {
+  background: #fff1f2;
+  border-left-color: var(--danger);
+}
+
+.task-card.today {
+  background: #fffbeb;
+  border-left-color: var(--warning);
+}
+
+/* ================= PRIORITY ================= */
+.priority {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.priority.low {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.priority.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.priority.high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ================= EDIT PANEL ================= */
+.edit-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  width: 380px;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.edit-panel h3 {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+/* ================= FORMS ================= */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+}
+
+/* ================= ACTIONS ================= */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button {
+  flex: 1;
+}
